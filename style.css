@@ -1,0 +1,246 @@
+/* ===========================
+   GENERAL
+=========================== */
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#ffd6ea,#fff5fa);
+}
+
+.container{
+    width:90%;
+    max-width:800px;
+    margin:40px auto;
+    text-align:center;
+}
+
+/* ===========================
+   HEADINGS
+=========================== */
+
+h1{
+    color:#d63384;
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#777;
+    margin-bottom:35px;
+    font-size:18px;
+}
+
+/* ===========================
+   CONTACT TABLE
+=========================== */
+
+.contact-table{
+    background:white;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+    overflow:hidden;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+tr{
+    cursor:pointer;
+    transition:.3s;
+}
+
+tr:hover{
+    background:#ffe4ef;
+}
+
+td{
+    padding:18px;
+    text-align:left;
+    vertical-align:middle;
+    border-bottom:1px solid #f3d3e1;
+}
+
+td h3{
+    margin:0;
+    color:#d63384;
+}
+
+/* ===========================
+   PROFILE IMAGES
+=========================== */
+
+.avatar{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #ff7eb6;
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.buttons{
+    margin-top:30px;
+}
+
+button{
+    background:#ff5fa2;
+    color:white;
+    border:none;
+    padding:14px 28px;
+    margin:10px;
+    border-radius:30px;
+    font-size:17px;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 6px 12px rgba(0,0,0,.15);
+}
+
+button:hover{
+    background:#d63384;
+    transform:translateY(-3px);
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:600px){
+
+h1{
+    font-size:30px;
+}
+
+.avatar{
+    width:50px;
+    height:50px;
+}
+
+button{
+    width:100%;
+    margin:8px 0;
+}
+
+td{
+    padding:12px;
+}
+
+}
+/* ===========================
+      FORM STYLING
+===========================*/
+
+form{
+    padding:30px;
+    text-align:left;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:8px;
+    color:#d63384;
+    font-weight:bold;
+}
+
+input[type=text],
+input[type=email],
+input[type=file]{
+
+    width:100%;
+    padding:12px;
+    border:2px solid #ffc2d9;
+    border-radius:12px;
+    font-size:16px;
+    box-sizing:border-box;
+    margin-bottom:15px;
+    background:white;
+}
+
+input:focus{
+
+    outline:none;
+    border-color:#ff5fa2;
+    box-shadow:0 0 8px rgba(255,95,162,.4);
+
+}
+
+/*============================
+    LARGE PROFILE IMAGE
+=============================*/
+
+.profile-picture{
+
+    text-align:center;
+    margin-bottom:20px;
+
+}
+
+.avatar-large{
+
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid #ff7eb6;
+    box-shadow:0 6px 15px rgba(0,0,0,.2);
+
+}
+
+/*============================
+      BUTTON COLORS
+=============================*/
+
+#deleteContact{
+
+    background:#ff4d6d;
+
+}
+
+#deleteContact:hover{
+
+    background:#d90429;
+
+}
+
+#editContact{
+
+    background:#ff85b3;
+
+}
+
+#editContact:hover{
+
+    background:#e64980;
+
+}
+
+#homeLink{
+
+    background:#f8b4d9;
+    color:white;
+
+}
+
+#homeLink:hover{
+
+    background:#ec6fa9;
+
+}
+
+#submitForm{
+
+    background:#ff5fa2;
+
+}
+
+#submitForm:hover{
+
+    background:#d63384;
+
+}

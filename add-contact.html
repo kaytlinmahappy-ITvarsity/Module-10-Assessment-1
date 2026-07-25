@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Contact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Add New Contact</h1>
+    <p class="subtitle">Fill in the details below.</p>
+
+    <div class="contact-table">
+
+        <form id="editForm">
+
+            <label>First Name</label>
+            <input type="text" name="firstname" id="firstname">
+
+            <label>Last Name</label>
+            <input type="text" name="lastname" id="lastname">
+
+            <label>Mobile</label>
+            <input type="text" name="mobile" id="mobile">
+
+            <label>Email</label>
+            <input type="email" name="email" id="email">
+
+            <label>Select Profile Image</label>
+            <input type="file" name="avatar" id="avatar">
+
+            <div class="buttons">
+                <button id="submitForm">Save Contact</button>
+                <button type="button" id="homeLink">Home</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script src="config.js"></script>
+
+<script>
+document.getElementById("submitForm").addEventListener('click', submitForm);
+document.getElementById("homeLink").addEventListener('click', homeLink);
+
+function submitForm(e){
+
+    e.preventDefault();
+
+    const form = new FormData(document.querySelector('#editForm'));
+    form.append('apiKey', apiKey);
+
+    fetch(rootPath + 'controller/insert-contact/',{
+        method:'POST',
+        headers:{'Accept':'application/json,*/*'},
+        body:form
+    })
+
+    .then(response=>response.text())
+    .then(function(data){
+
+        if(data=="1"){
+            alert("Contact added successfully!");
+            homeLink();
+
+        }else{
+
+            alert(data);
+        }
+    });
+}
+
+function homeLink(){
+    window.open("index.html","_self");
+}
+
+</script>
+</body>
+</html>

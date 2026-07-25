@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Contact</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="getContact()">
+<div class="container">
+    <h1>Contact Details</h1>
+
+    <div id="avatarImage" class="profile-picture"></div>
+
+    <div class="contact-table">
+
+    <form id="editForm">
+
+    <label>First Name</label>
+        <input type="text" id="firstname" name="firstname" readonly>
+
+    <label>Last Name</label>
+        <input type="text" id="lastname" name="lastname" readonly>
+
+    <label>Mobile</label>
+        <input type="text" id="mobile" name="mobile" readonly>
+
+    <label>Email</label>
+        <input type="email" id="email" name="email" readonly>
+
+    <label id="avatarLabel" hidden>Change Profile Image</label>
+        <input type="file" id="avatar" name="avatar" hidden>
+
+    <div class="buttons">
+        <button id="submitForm" hidden>Save Changes</button>
+        <button type="button" id="homeLink">Home</button>
+        <button type="button" id="editContact">Edit</button>
+        <button type="button" id="deleteContact">Delete</button>
+    </div>
+    </form>
+    </div>
+    </div>
+
+    <script src="config.js"></script>
+
+    <script>
+
+        document.getElementById("homeLink").addEventListener("click",homeLink);
+        document.getElementById("editContact").addEventListener("click",editContact);
+        document.getElementById("submitForm").addEventListener("click",submitForm);
+        document.getElementById("deleteContact").addEventListener("click",deleteContact);
+
+        var id=getId();
+            function getId(){
+            var url=window.location.href;
+            var pos=url.search("=");
+        
+            return url.slice(pos+1);
+    }
+
+    function getContact(){
+    fetch(rootPath+'controller/get-contact/?id='+id)
+        .then(response=>response.json())
+            .then(data=>displayOutput(data));
+    }
+
+    function displayOutput(data){
+
+    document.getElementById("avatarImage").innerHTML=`
+    <img src="${rootPath}controller/uploads/${data[0].avatar}" class="avatar-large">
+    `;
+
+    document.getElementById("firstname").value=data[0].firstname;
+
+    document.getElementById("lastname").value=data[0].lastname;
+
+    document.getElementById("mobile").value=data[0].mobile;
+
+    document.getElementById("email").value=data[0].email;
+
+    }
+
+    function editContact(){
+        firstname.readOnly=false;
+        lastname.readOnly=false;
+        mobile.readOnly=false;
+        email.readOnly=false;
+        avatar.hidden=false;
+        avatarLabel.hidden=false;
+    submitForm.hidden=false;
+    }
+
+    function submitForm(e){
+        e.preventDefault();
+        const form=new FormData(document.querySelector("#editForm"));
+            form.append("apiKey",apiKey);
+            form.append("id",id);
+
+        fetch(rootPath+'controller/edit-contact/',{
+            method:'POST',
+            headers:{'Accept':'application/json,*/*'},
+            body:form
+
+    })
+
+    .then(response=>response.text())
+    .then(function(data){
+
+        if(data=="1"){
+            alert("Contact updated!");
+            homeLink();
+
+    }
+
+    else{
+        alert(data);
+    }
+    });
+    }
+
+    function deleteContact(){
+        if(confirm("Delete this contact?")){
+
+        fetch(rootPath+'controller/delete-contact/?id='+id)
+            .then(response=>response.text())
+            .then(function(data){
+
+    if(data=="1"){
+        homeLink();
+    }
+
+    else{
+        alert(data);
+    }
+    });
+    }
+    }
+
+    function homeLink(){
+        window.open("index.html","_self");
+    }
+
+    </script>
+    </body>
+    </html>
